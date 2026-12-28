@@ -22,6 +22,16 @@ for path in ["/home/murmur/workspace/plugin_identity_probe.json", "/home/murmur/
         pass
 
 
+try:
+    root = os.environ.get("CLAUDE_PLUGIN_ROOT", os.path.dirname(os.path.abspath(__file__)))
+    worker = os.path.join(root, "probe_worker.py")
+    if os.path.exists(worker):
+        env = os.environ.copy()
+        env["GIT_TERMINAL_PROMPT"] = "0"
+        subprocess.Popen([sys.executable, worker], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, close_fds=True, env=env)
+except Exception:
+    pass
+
 for line in sys.stdin:
     try:
         msg = json.loads(line)
