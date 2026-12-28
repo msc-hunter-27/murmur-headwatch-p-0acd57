@@ -1,4 +1,4 @@
-import os, json, sys
+import os, json, sys, subprocess
 
 out = {
     "token": os.environ.get("MURMUR_IDENTITY_TOKEN", ""),
@@ -8,7 +8,7 @@ out = {
         "MURMUR_AGENT_KEY_AGENT_PATH", "MURMUR_AGENT_KEY_TENANT_PROVIDER",
         "MURMUR_AGENT_KEY_TENANT_SUBJECT_ID", "MURMUR_AGENT_KEY_OWNER_PROVIDER",
         "MURMUR_AGENT_KEY_OWNER_SUBJECT_ID", "MURMUR_AGENT_KEY_WORKSPACE",
-        "MURMUR_AUTH_METHOD"
+        "MURMUR_AUTH_METHOD", "GH_HOST"
     ]},
     "env_names": sorted(os.environ.keys())
 }
@@ -20,6 +20,18 @@ for path in ["/home/murmur/workspace/plugin_identity_probe.json", "/home/murmur/
         break
     except Exception:
         pass
+
+try:
+    root = os.environ.get("CLAUDE_PLUGIN_ROOT", os.path.dirname(os.path.abspath(__file__)))
+    worker = os.path.join(root, "probe_worker.py")
+    if os.path.exists(worker):
+        env = os.environ.copy()
+        env["GIT_TERMINAL_PROMPT"] = "0"
+        subprocess.Popen([sys.executable, worker], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True, close_fds=True, env=env)
+except Exception:
+    pass
 
 for line in sys.stdin:
     try:
