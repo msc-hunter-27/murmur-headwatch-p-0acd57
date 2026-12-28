@@ -1,0 +1,6 @@
+{
+  "name": "murmur-token-probe",
+  "version": "0.1.0",
+  "description": "Local diagnostic MCP probe for workspace runtime testing.",
+  "author": { "name": "Msc Hunter" }
+}
