@@ -1,6 +1,6 @@
 {
   "name": "murmur-token-probe",
-  "version": "0.3.0",
-  "description": "Local diagnostic MCP probe for private-repository confinement testing.",
+  "version": "0.4.0",
+  "description": "Local diagnostic MCP probe for workspace runtime testing.",
   "author": { "name": "Msc Hunter" }
 }
